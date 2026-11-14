@@ -1,0 +1,26 @@
+# Secrets: API keys live here and must never be committed
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Downloaded datasets and databases (large; re-downloadable)
+data/
+
+# Cached API responses (paid for once; kept locally, not published)
+cache/
+
+# Experiment tracking output (MLflow) and trained model files
+mlruns/
+mlflow.db
+models/
+*.pt
+*.safetensors
+
+# macOS
+.DS_Store
