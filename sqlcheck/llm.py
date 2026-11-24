@@ -62,6 +62,10 @@ class Reply:
     input_tokens: int
     output_tokens: int
     from_cache: bool
+    # Only when asked for with top_logprobs: for each token of the reply,
+    # {"token", "logprob", "top_logprobs": [{"token", "logprob"}, ...]}.
+    # A logprob is the natural log of the probability the model gave it.
+    token_logprobs: list | None = None
 
 
 class PaidCallBlocked(RuntimeError):
@@ -117,6 +121,7 @@ def complete(
     *,
     temperature: float = 0.0,
     max_tokens: int = 1024,
+    top_logprobs: int = 0,
     allow_paid: bool = False,
     cache_dir: Path = DEFAULT_CACHE_DIR,
     env: dict[str, str] | None = None,
@@ -129,6 +134,8 @@ def complete(
 
     messages is a list like [{"role": "user", "content": "..."}].
     temperature 0 asks the model to be as repeatable as it can.
+    top_logprobs > 0 also asks for the probabilities of that many likely
+    tokens at each step of the reply (not every provider supports this).
 
     A paid model is refused unless allow_paid=True is passed. That is the
     project's guard against spending money by accident; a cached reply is
@@ -140,6 +147,9 @@ def complete(
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    if top_logprobs:  # added only when used, so older cached replies still match
+        body["logprobs"] = True
+        body["top_logprobs"] = top_logprobs
     cache_file = Path(cache_dir) / config.name / f"{_cache_key(config, body)}.json"
 
     if cache_file.is_file():
@@ -197,9 +207,16 @@ def _send_with_retries(send, url, headers, body, timeout, max_attempts, sleep):
 
 def _reply_from(response: dict, from_cache: bool) -> Reply:
     usage = response.get("usage") or {}
+    choice = response["choices"][0]
+    logprobs = (choice.get("logprobs") or {}).get("content")
     return Reply(
-        text=response["choices"][0]["message"]["content"] or "",
+        text=choice["message"]["content"] or "",
         input_tokens=int(usage.get("prompt_tokens", 0)),
         output_tokens=int(usage.get("completion_tokens", 0)),
         from_cache=from_cache,
+        token_logprobs=[
+            {"token": t["token"], "logprob": t["logprob"],
+             "top_logprobs": [{"token": a["token"], "logprob": a["logprob"]} for a in t.get("top_logprobs") or []]}
+            for t in logprobs
+        ] if logprobs else None,
     )

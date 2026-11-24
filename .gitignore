@@ -24,3 +24,9 @@ models/
 
 # macOS
 .DS_Store
+
+# Personal project briefing: never published
+PROJECT_CONTEXT.md
+
+# Raw Kaggle output downloads (their contents are copied into outputs/)
+results*.zip

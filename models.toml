@@ -1,0 +1,24 @@
+# Which model fills which role. The code reads this file, so swapping a
+# free model for a paid one later is a change here, not in the code.
+#
+# base_url     where the model is reached (localhost = this Mac)
+# model        the provider's name for the model
+# api_key_env  name of the key in .env; leave out for local models
+# paid         true makes the code refuse calls unless spending was agreed
+
+# Query writers: free models running on this Mac through Ollama.
+[qwen_coder_14b]
+base_url = "http://localhost:11434/v1"
+model = "qwen2.5-coder:14b"
+
+[gemma3_12b]
+base_url = "http://localhost:11434/v1"
+model = "gemma3:12b"
+
+# Paid models for later, kept here so the swap is ready. Both are marked
+# paid, so nothing can call them by accident.
+# [claude_sonnet]
+# base_url = "https://api.anthropic.com/v1"
+# model = "claude-sonnet-5-5"
+# api_key_env = "ANTHROPIC_API_KEY"
+# paid = true
