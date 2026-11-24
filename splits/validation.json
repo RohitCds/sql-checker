@@ -1,0 +1,16 @@
+{
+  "seed": 20261124,
+  "note": "Chosen at random from the 8 training databases, before any checker was trained.",
+  "validation_databases": [
+    "codebase_community",
+    "formula_1"
+  ],
+  "train_databases": [
+    "california_schools",
+    "card_games",
+    "european_football_2",
+    "financial",
+    "thrombosis_prediction",
+    "toxicology"
+  ]
+}
