@@ -16,7 +16,7 @@ from __future__ import annotations
 import sqlite3
 import time
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from urllib.parse import quote
 
@@ -226,3 +226,56 @@ def label_query(
     if results_equal(generated.rows, reference.rows, rules):
         return Label("correct", "match", generated, reference)
     return Label("wrong", "different_result", generated, reference)
+
+
+# ---------------------------------------------------------------------------
+# Labelling against several accepted answers, with per-question limits
+# ---------------------------------------------------------------------------
+
+# Reference queries are known to be good, so they get generous limits: the
+# limits exist to stop runaway model queries, not to throw away questions
+# whose correct answer is simply large or slow.
+REFERENCE_RULES = replace(DEFAULT_RULES, timeout_seconds=300.0, max_rows=2_000_000)
+
+
+def limits_for(reference: QueryResult, rules: EqualityRules = DEFAULT_RULES) -> EqualityRules:
+    """Limits for a generated query, scaled to its question's reference.
+
+    Time: the usual 30 s, or 3x the reference's time if longer (max 300 s).
+    Rows: the usual 200,000, or 2x the reference's row count if larger.
+    So a correct query that is as slow or as big as the reference is not
+    marked wrong for that alone.
+    """
+    return replace(
+        rules,
+        timeout_seconds=min(300.0, max(rules.timeout_seconds, 3 * reference.seconds)),
+        max_rows=max(rules.max_rows, 2 * len(reference.rows)),
+    )
+
+
+def label_against(
+    db_path: str | Path,
+    generated_sql: str | None,
+    references: list[tuple[str, QueryResult]],
+    rules: EqualityRules = DEFAULT_RULES,
+) -> tuple[Label | None, str, str, str | None]:
+    """Label a generated query against one or more accepted answers.
+
+    references is [(name, result), ...], the main reference first, e.g.
+    [("main", ...), ("tied", ...)]. BIRD supplies a second accepted answer
+    for some questions where rows tie. A query is correct if it matches any.
+
+    Returns (label or None, verdict, reason, name of the matched reference).
+    """
+    main = references[0][1]
+    if main.status != "ok":
+        return None, "unusable", f"reference_{main.status}", None
+    if generated_sql is None:
+        return None, "wrong", "no_sql", None
+    generated = run_query(db_path, generated_sql, limits_for(main, rules))
+    if generated.status != "ok":
+        return Label("wrong", generated.status, generated, main), "wrong", generated.status, None
+    for name, reference in references:
+        if reference.status == "ok" and results_equal(generated.rows, reference.rows, rules):
+            return Label("correct", "match", generated, reference), "correct", "match", name
+    return Label("wrong", "different_result", generated, main), "wrong", "different_result", None

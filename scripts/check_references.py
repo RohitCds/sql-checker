@@ -6,11 +6,10 @@ used for labelling.
 
 Usage (from the project folder):
   uv run python scripts/check_references.py \
-      data/minidev/minidev/MINIDEV/mini_dev_sqlite.json \
+      data/minidev_2026/mini_dev_sqlite.jsonl \
       data/minidev/minidev/MINIDEV/dev_databases
 """
 
-import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -18,10 +17,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sqlcheck.harness import label_query, run_query  # noqa: E402
+from sqlcheck.questions import load_questions  # noqa: E402
 
 
 def main(questions_file: str, databases_dir: str) -> None:
-    questions = json.loads(Path(questions_file).read_text())
+    questions = load_questions(questions_file)
     statuses = Counter()
     by_db = Counter()
     empty = 0
