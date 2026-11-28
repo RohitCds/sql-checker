@@ -1,0 +1,89 @@
+[real+broken-with_output-seed0] device cuda, fp16 True
+[real+broken-with_output-seed0] train: 3669 examples, 2096 wrong, 11 cut at 3072 tokens
+[real+broken-with_output-seed0] validation: 720 examples, 315 wrong, 0 cut at 3072 tokens
+[real+broken-with_output-seed0] test: 702 examples, 219 wrong, 0 cut at 3072 tokens
+Loading weights:   0%|          | 0/136 [00:00<?, ?it/s]Loading weights: 100%|██████████| 136/136 [00:00<00:00, 2972.02it/s]
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.bias   | MISSING    | 
+classifier.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[real+broken-with_output-seed0] epoch 1 update 10/690 loss 0.9937 (0.4 min)
+[real+broken-with_output-seed0] epoch 1 update 20/690 loss 0.7466 (0.9 min)
+[real+broken-with_output-seed0] epoch 1 update 30/690 loss 0.7220 (1.4 min)
+[real+broken-with_output-seed0] epoch 1 update 40/690 loss 0.7404 (1.9 min)
+[real+broken-with_output-seed0] epoch 1 update 50/690 loss 0.7594 (2.4 min)
+[real+broken-with_output-seed0] epoch 1 update 60/690 loss 0.6931 (2.9 min)
+[real+broken-with_output-seed0] epoch 1 update 70/690 loss 0.6964 (3.4 min)
+[real+broken-with_output-seed0] epoch 1 update 80/690 loss 0.7070 (3.9 min)
+[real+broken-with_output-seed0] epoch 1 update 90/690 loss 0.7087 (4.3 min)
+[real+broken-with_output-seed0] epoch 1 update 100/690 loss 0.6939 (4.8 min)
+[real+broken-with_output-seed0] epoch 1 update 110/690 loss 0.6864 (5.3 min)
+[real+broken-with_output-seed0] epoch 1 update 120/690 loss 0.7036 (5.8 min)
+[real+broken-with_output-seed0] epoch 1 update 130/690 loss 0.6783 (6.3 min)
+[real+broken-with_output-seed0] epoch 1 update 140/690 loss 0.7196 (6.8 min)
+[real+broken-with_output-seed0] epoch 1 update 150/690 loss 0.5764 (7.3 min)
+[real+broken-with_output-seed0] epoch 1 update 160/690 loss 0.6286 (7.9 min)
+[real+broken-with_output-seed0] epoch 1 update 170/690 loss 0.6610 (8.4 min)
+[real+broken-with_output-seed0] epoch 1 update 180/690 loss 0.6522 (8.9 min)
+[real+broken-with_output-seed0] epoch 1 update 190/690 loss 0.6037 (9.4 min)
+[real+broken-with_output-seed0] epoch 1 update 200/690 loss 0.6197 (9.9 min)
+[real+broken-with_output-seed0] epoch 1 update 210/690 loss 0.6036 (10.4 min)
+[real+broken-with_output-seed0] epoch 1 update 220/690 loss 0.6331 (10.8 min)
+[real+broken-with_output-seed0] epoch 1 update 230/690 loss 0.7335 (11.2 min)
+[real+broken-with_output-seed0] epoch 1 validation: AUROC 0.714, hard AUROC 0.610, catch 26.7%, pass 100.0%
+[real+broken-with_output-seed0] epoch 2 update 240/690 loss 0.6049 (12.3 min)
+[real+broken-with_output-seed0] epoch 2 update 250/690 loss 0.6172 (12.9 min)
+[real+broken-with_output-seed0] epoch 2 update 260/690 loss 0.6134 (13.3 min)
+[real+broken-with_output-seed0] epoch 2 update 270/690 loss 0.7730 (13.9 min)
+[real+broken-with_output-seed0] epoch 2 update 280/690 loss 0.6049 (14.3 min)
+[real+broken-with_output-seed0] epoch 2 update 290/690 loss 0.6042 (14.7 min)
+[real+broken-with_output-seed0] epoch 2 update 300/690 loss 0.6395 (15.3 min)
+[real+broken-with_output-seed0] epoch 2 update 310/690 loss 0.6369 (15.7 min)
+[real+broken-with_output-seed0] epoch 2 update 320/690 loss 0.6106 (16.2 min)
+[real+broken-with_output-seed0] epoch 2 update 330/690 loss 0.6158 (16.7 min)
+[real+broken-with_output-seed0] epoch 2 update 340/690 loss 0.6069 (17.2 min)
+[real+broken-with_output-seed0] epoch 2 update 350/690 loss 0.5818 (17.7 min)
+[real+broken-with_output-seed0] epoch 2 update 360/690 loss 0.5770 (18.3 min)
+[real+broken-with_output-seed0] epoch 2 update 370/690 loss 0.6335 (18.7 min)
+[real+broken-with_output-seed0] epoch 2 update 380/690 loss 0.6529 (19.2 min)
+[real+broken-with_output-seed0] epoch 2 update 390/690 loss 0.6280 (19.7 min)
+[real+broken-with_output-seed0] epoch 2 update 400/690 loss 0.5957 (20.2 min)
+[real+broken-with_output-seed0] epoch 2 update 410/690 loss 0.6137 (20.6 min)
+[real+broken-with_output-seed0] epoch 2 update 420/690 loss 0.6820 (21.1 min)
+[real+broken-with_output-seed0] epoch 2 update 430/690 loss 0.6414 (21.6 min)
+[real+broken-with_output-seed0] epoch 2 update 440/690 loss 0.6095 (22.1 min)
+[real+broken-with_output-seed0] epoch 2 update 450/690 loss 0.7001 (22.6 min)
+[real+broken-with_output-seed0] epoch 2 update 460/690 loss 0.6128 (23.0 min)
+[real+broken-with_output-seed0] epoch 2 validation: AUROC 0.700, hard AUROC 0.591, catch 31.1%, pass 93.6%
+[real+broken-with_output-seed0] epoch 3 update 470/690 loss 0.6164 (24.2 min)
+[real+broken-with_output-seed0] epoch 3 update 480/690 loss 0.6205 (24.7 min)
+[real+broken-with_output-seed0] epoch 3 update 490/690 loss 0.6033 (25.2 min)
+[real+broken-with_output-seed0] epoch 3 update 500/690 loss 0.5821 (25.7 min)
+[real+broken-with_output-seed0] epoch 3 update 510/690 loss 0.6492 (26.1 min)
+[real+broken-with_output-seed0] epoch 3 update 520/690 loss 0.5817 (26.7 min)
+[real+broken-with_output-seed0] epoch 3 update 530/690 loss 0.5916 (27.2 min)
+[real+broken-with_output-seed0] epoch 3 update 540/690 loss 0.6213 (27.7 min)
+[real+broken-with_output-seed0] epoch 3 update 550/690 loss 0.6071 (28.2 min)
+[real+broken-with_output-seed0] epoch 3 update 560/690 loss 0.5761 (28.7 min)
+[real+broken-with_output-seed0] epoch 3 update 570/690 loss 0.5908 (29.1 min)
+[real+broken-with_output-seed0] epoch 3 update 580/690 loss 0.6727 (29.6 min)
+[real+broken-with_output-seed0] epoch 3 update 590/690 loss 0.5732 (30.1 min)
+[real+broken-with_output-seed0] epoch 3 update 600/690 loss 0.6025 (30.6 min)
+[real+broken-with_output-seed0] epoch 3 update 610/690 loss 0.5958 (31.0 min)
+[real+broken-with_output-seed0] epoch 3 update 620/690 loss 0.6204 (31.5 min)
+[real+broken-with_output-seed0] epoch 3 update 630/690 loss 0.5546 (31.9 min)
+[real+broken-with_output-seed0] epoch 3 update 640/690 loss 0.6033 (32.4 min)
+[real+broken-with_output-seed0] epoch 3 update 650/690 loss 0.5175 (32.9 min)
+[real+broken-with_output-seed0] epoch 3 update 660/690 loss 0.4848 (33.3 min)
+[real+broken-with_output-seed0] epoch 3 update 670/690 loss 0.5559 (33.9 min)
+[real+broken-with_output-seed0] epoch 3 update 680/690 loss 0.5176 (34.4 min)
+[real+broken-with_output-seed0] epoch 3 update 690/690 loss 0.5873 (34.8 min)
+[real+broken-with_output-seed0] epoch 3 validation: AUROC 0.732, hard AUROC 0.634, catch 59.7%, pass 73.3%
+[real+broken-with_output-seed0] done in 36.4 min, best epoch 3
+[real+broken-with_output-seed0] test: AUROC 0.844, hard AUROC 0.720, with the validation cut-off: catch 68.5%, pass 85.3%, hard catch 43.4%
