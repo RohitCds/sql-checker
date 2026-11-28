@@ -105,20 +105,20 @@ def fmt(name: str, value: float) -> str:
     return f"{value:.3f}" if "auroc" in name else f"{value:.1%}"
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--resamples", type=int, default=2000)
-    parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--out", type=Path, default=CHECKER / "scores.json")
-    args = parser.parse_args()
-
+def load_truth_and_items() -> tuple[dict, dict]:
+    """truth: item_id -> "correct" / "wrong"; items: item_id -> checker item."""
     truth = {}
     for m in MODELS:
         for r in read_jsonl(LABELS / f"{m}.jsonl"):
             truth[f"{m}-{r['question_id']}"] = r["verdict"]
     items = {i["item_id"]: i for i in read_jsonl(CHECKER / "items.jsonl")}
+    return truth, items
 
-    table = {}  # (checker, condition) -> rows
+
+def load_checker_table() -> dict:
+    """(checker, condition) -> rows, each list sorted by (writer, question)."""
+    truth, items = load_truth_and_items()
+    table = {}
     for checker in MODELS:
         records = read_jsonl(CHECKER / "checks" / f"{checker}.jsonl")
         seen = {(r["item_id"], r["condition"]) for r in records}
@@ -135,7 +135,17 @@ def main() -> None:
             })
     for rows in table.values():  # same order everywhere, so conditions pair up
         rows.sort(key=lambda r: (r["writer"], r["question_id"]))
+    return table
 
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--resamples", type=int, default=2000)
+    parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--out", type=Path, default=CHECKER / "scores.json")
+    args = parser.parse_args()
+
+    table = load_checker_table()
     some_rows = table[(MODELS[0], CONDITIONS[0])]
     n_wrong = sum(r["is_wrong"] for r in some_rows)
     kinds = Counter(r["kind"] for r in some_rows if r["is_wrong"])

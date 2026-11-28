@@ -30,3 +30,8 @@ PROJECT_CONTEXT.md
 
 # Raw Kaggle output downloads (their contents are copied into outputs/)
 results*.zip
+
+# Upload bundle for Kaggle (rebuilt by scripts/build_training_bundle.py)
+kaggle/training_bundle.zip
+# Saved model weights from training runs (large)
+outputs/**/model/

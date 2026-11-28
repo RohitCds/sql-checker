@@ -1,0 +1,53 @@
+{
+  "run": "real-with_output-seed1",
+  "best_epoch": 5,
+  "minutes": 29.5,
+  "args": {
+    "data": "real",
+    "with_output": "True",
+    "model": "answerdotai/ModernBERT-base",
+    "data_dir": "/kaggle/working/project/outputs/bird_dev/training",
+    "out_dir": "/kaggle/working/outputs/bird_dev/trained_seeds",
+    "max_length": "3072",
+    "epochs": "5",
+    "batch_size": "2",
+    "grad_accum": "8",
+    "eval_batch_size": "8",
+    "lr": "5e-05",
+    "warmup": "0.1",
+    "weight_decay": "0.01",
+    "seed": "1",
+    "log_every": "10",
+    "limit": "None",
+    "gradient_checkpointing": "False",
+    "save_model": "False",
+    "device": "auto",
+    "mlflow_uri": "None"
+  },
+  "results": {
+    "validation": {
+      "auroc": 0.7946423672349598,
+      "catch_at_90_pass": 0.5079365079365079,
+      "hard_auroc": 0.7226497782053337,
+      "hard_catch_at_90_pass": 0.329004329004329,
+      "verdict_catch": 0.6984126984126984,
+      "verdict_pass": 0.725925925925926,
+      "cut_off": 0.8897685408592224,
+      "cut_off_catch": 0.5079365079365079,
+      "cut_off_pass": 0.9012345679012346,
+      "hard_cut_off_catch": 0.329004329004329
+    },
+    "test": {
+      "auroc": 0.874112519734914,
+      "catch_at_90_pass": 0.7488584474885844,
+      "hard_auroc": 0.7836523775582934,
+      "hard_catch_at_90_pass": 0.5491803278688525,
+      "verdict_catch": 0.8310502283105022,
+      "verdict_pass": 0.7619047619047619,
+      "cut_off": 0.8897685408592224,
+      "cut_off_catch": 0.7168949771689498,
+      "cut_off_pass": 0.9233954451345756,
+      "hard_cut_off_catch": 0.4918032786885246
+    }
+  }
+}

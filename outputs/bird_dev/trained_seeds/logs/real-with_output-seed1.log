@@ -1,0 +1,75 @@
+[real-with_output-seed1] device cuda, fp16 True
+[real-with_output-seed1] train: 1646 examples, 837 wrong, 6 cut at 3072 tokens
+[real-with_output-seed1] validation: 720 examples, 315 wrong, 0 cut at 3072 tokens
+[real-with_output-seed1] test: 702 examples, 219 wrong, 0 cut at 3072 tokens
+Loading weights:   0%|          | 0/136 [00:00<?, ?it/s]Loading weights: 100%|██████████| 136/136 [00:00<00:00, 2506.10it/s]
+[transformers] [1mModernBertForSequenceClassification LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     | 
+------------------+------------+-
+decoder.bias      | UNEXPECTED | 
+classifier.weight | MISSING    | 
+classifier.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/kaggle/working/project/scripts/train_checker.py:257: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  scheduler.step()
+[real-with_output-seed1] epoch 1 update 10/515 loss 0.7513 (0.5 min)
+[real-with_output-seed1] epoch 1 update 20/515 loss 0.7820 (0.9 min)
+[real-with_output-seed1] epoch 1 update 30/515 loss 0.7258 (1.4 min)
+[real-with_output-seed1] epoch 1 update 40/515 loss 0.6872 (1.9 min)
+[real-with_output-seed1] epoch 1 update 50/515 loss 0.7036 (2.3 min)
+[real-with_output-seed1] epoch 1 update 60/515 loss 0.7083 (2.8 min)
+[real-with_output-seed1] epoch 1 update 70/515 loss 0.7013 (3.3 min)
+[real-with_output-seed1] epoch 1 update 80/515 loss 0.7899 (3.8 min)
+[real-with_output-seed1] epoch 1 update 90/515 loss 0.7635 (4.3 min)
+[real-with_output-seed1] epoch 1 update 100/515 loss 0.6404 (4.8 min)
+[real-with_output-seed1] epoch 1 validation: AUROC 0.714, hard AUROC 0.610, catch 27.9%, pass 99.0%
+[real-with_output-seed1] epoch 2 update 110/515 loss 0.5580 (6.0 min)
+[real-with_output-seed1] epoch 2 update 120/515 loss 0.5649 (6.5 min)
+[real-with_output-seed1] epoch 2 update 130/515 loss 0.5507 (7.0 min)
+[real-with_output-seed1] epoch 2 update 140/515 loss 0.5720 (7.5 min)
+[real-with_output-seed1] epoch 2 update 150/515 loss 0.6154 (7.9 min)
+[real-with_output-seed1] epoch 2 update 160/515 loss 0.6320 (8.4 min)
+[real-with_output-seed1] epoch 2 update 170/515 loss 0.5782 (9.0 min)
+[real-with_output-seed1] epoch 2 update 180/515 loss 0.5983 (9.6 min)
+[real-with_output-seed1] epoch 2 update 190/515 loss 0.5283 (10.0 min)
+[real-with_output-seed1] epoch 2 update 200/515 loss 0.5775 (10.5 min)
+[real-with_output-seed1] epoch 2 validation: AUROC 0.736, hard AUROC 0.640, catch 27.0%, pass 100.0%
+[real-with_output-seed1] epoch 3 update 210/515 loss 0.4803 (11.6 min)
+[real-with_output-seed1] epoch 3 update 220/515 loss 0.5389 (12.1 min)
+[real-with_output-seed1] epoch 3 update 230/515 loss 0.5324 (12.6 min)
+[real-with_output-seed1] epoch 3 update 240/515 loss 0.5498 (13.1 min)
+[real-with_output-seed1] epoch 3 update 250/515 loss 0.5036 (13.6 min)
+[real-with_output-seed1] epoch 3 update 260/515 loss 0.4993 (14.1 min)
+[real-with_output-seed1] epoch 3 update 270/515 loss 0.4680 (14.6 min)
+[real-with_output-seed1] epoch 3 update 280/515 loss 0.4811 (15.1 min)
+[real-with_output-seed1] epoch 3 update 290/515 loss 0.4684 (15.5 min)
+[real-with_output-seed1] epoch 3 update 300/515 loss 0.3959 (16.0 min)
+[real-with_output-seed1] epoch 3 validation: AUROC 0.793, hard AUROC 0.717, catch 67.6%, pass 73.1%
+[real-with_output-seed1] epoch 4 update 310/515 loss 0.4130 (17.1 min)
+[real-with_output-seed1] epoch 4 update 320/515 loss 0.3991 (17.6 min)
+[real-with_output-seed1] epoch 4 update 330/515 loss 0.2833 (18.0 min)
+[real-with_output-seed1] epoch 4 update 340/515 loss 0.3221 (18.6 min)
+[real-with_output-seed1] epoch 4 update 350/515 loss 0.3815 (19.1 min)
+[real-with_output-seed1] epoch 4 update 360/515 loss 0.4549 (19.7 min)
+[real-with_output-seed1] epoch 4 update 370/515 loss 0.4425 (20.1 min)
+[real-with_output-seed1] epoch 4 update 380/515 loss 0.3540 (20.6 min)
+[real-with_output-seed1] epoch 4 update 390/515 loss 0.3808 (21.0 min)
+[real-with_output-seed1] epoch 4 update 400/515 loss 0.3244 (21.6 min)
+[real-with_output-seed1] epoch 4 update 410/515 loss 0.3212 (22.1 min)
+[real-with_output-seed1] epoch 4 validation: AUROC 0.790, hard AUROC 0.714, catch 51.1%, pass 88.1%
+[real-with_output-seed1] epoch 5 update 420/515 loss 0.1771 (23.2 min)
+[real-with_output-seed1] epoch 5 update 430/515 loss 0.2287 (23.7 min)
+[real-with_output-seed1] epoch 5 update 440/515 loss 0.2370 (24.1 min)
+[real-with_output-seed1] epoch 5 update 450/515 loss 0.1818 (24.7 min)
+[real-with_output-seed1] epoch 5 update 460/515 loss 0.1664 (25.2 min)
+[real-with_output-seed1] epoch 5 update 470/515 loss 0.1675 (25.7 min)
+[real-with_output-seed1] epoch 5 update 480/515 loss 0.2374 (26.2 min)
+[real-with_output-seed1] epoch 5 update 490/515 loss 0.1461 (26.6 min)
+[real-with_output-seed1] epoch 5 update 500/515 loss 0.1796 (27.1 min)
+[real-with_output-seed1] epoch 5 update 510/515 loss 0.2387 (27.7 min)
+[real-with_output-seed1] epoch 5 validation: AUROC 0.795, hard AUROC 0.723, catch 69.8%, pass 72.6%
+[real-with_output-seed1] done in 29.5 min, best epoch 5
+[real-with_output-seed1] test: AUROC 0.874, hard AUROC 0.784, with the validation cut-off: catch 71.7%, pass 92.3%, hard catch 49.2%
