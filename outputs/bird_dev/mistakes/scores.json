@@ -1,0 +1,691 @@
+{
+  "groups": {
+    "all wrong queries": {
+      "n": 219,
+      "Qwen 14B, query only": 0.4520547945205479,
+      "Qwen 14B, with output": 0.6894977168949772,
+      "Gemma 12B, query only": 0.4748858447488584,
+      "Gemma 12B, with output": 0.6118721461187214,
+      "ModernBERT real": 0.7488584474885845,
+      "ModernBERT real+broken": 0.6925418569254186
+    },
+    "kind: fails to run": {
+      "n": 49,
+      "Qwen 14B, query only": 0.5918367346938775,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.42857142857142855,
+      "Gemma 12B, with output": 1.0,
+      "ModernBERT real": 1.0,
+      "ModernBERT real+broken": 1.0
+    },
+    "kind: no rows": {
+      "n": 48,
+      "Qwen 14B, query only": 0.4791666666666667,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.5,
+      "Gemma 12B, with output": 0.8958333333333334,
+      "ModernBERT real": 1.0,
+      "ModernBERT real+broken": 1.0
+    },
+    "kind: has rows, defensible": {
+      "n": 51,
+      "Qwen 14B, query only": 0.2549019607843137,
+      "Qwen 14B, with output": 0.17647058823529413,
+      "Gemma 12B, query only": 0.27450980392156865,
+      "Gemma 12B, with output": 0.23529411764705882,
+      "ModernBERT real": 0.45098039215686275,
+      "ModernBERT real+broken": 0.42483660130718953
+    },
+    "kind: has rows, not defensible": {
+      "n": 71,
+      "Qwen 14B, query only": 0.4788732394366197,
+      "Qwen 14B, with output": 0.6338028169014085,
+      "Gemma 12B, query only": 0.6338028169014085,
+      "Gemma 12B, with output": 0.4225352112676056,
+      "ModernBERT real": 0.6197183098591549,
+      "ModernBERT real+broken": 0.4647887323943662
+    },
+    "tag: wrong_literal": {
+      "n": 44,
+      "Qwen 14B, query only": 0.3409090909090909,
+      "Qwen 14B, with output": 0.9090909090909091,
+      "Gemma 12B, query only": 0.38636363636363635,
+      "Gemma 12B, with output": 0.7045454545454546,
+      "ModernBERT real": 0.9242424242424243,
+      "ModernBERT real+broken": 0.8939393939393939
+    },
+    "tag: schema_error": {
+      "n": 41,
+      "Qwen 14B, query only": 0.6341463414634146,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.43902439024390244,
+      "Gemma 12B, with output": 1.0,
+      "ModernBERT real": 1.0,
+      "ModernBERT real+broken": 1.0
+    },
+    "tag: output_shape": {
+      "n": 24,
+      "Qwen 14B, query only": 0.25,
+      "Qwen 14B, with output": 0.08333333333333333,
+      "Gemma 12B, query only": 0.16666666666666666,
+      "Gemma 12B, with output": 0.125,
+      "ModernBERT real": 0.40277777777777785,
+      "ModernBERT real+broken": 0.375
+    },
+    "tag: reference_issue": {
+      "n": 23,
+      "Qwen 14B, query only": 0.30434782608695654,
+      "Qwen 14B, with output": 0.34782608695652173,
+      "Gemma 12B, query only": 0.43478260869565216,
+      "Gemma 12B, with output": 0.391304347826087,
+      "ModernBERT real": 0.5072463768115942,
+      "ModernBERT real+broken": 0.463768115942029
+    },
+    "tag: wrong_source": {
+      "n": 23,
+      "Qwen 14B, query only": 0.7391304347826086,
+      "Qwen 14B, with output": 0.782608695652174,
+      "Gemma 12B, query only": 0.8260869565217391,
+      "Gemma 12B, with output": 0.7391304347826086,
+      "ModernBERT real": 0.8260869565217391,
+      "ModernBERT real+broken": 0.7101449275362319
+    },
+    "tag: calculation": {
+      "n": 13,
+      "Qwen 14B, query only": 0.6923076923076923,
+      "Qwen 14B, with output": 0.6923076923076923,
+      "Gemma 12B, query only": 0.7692307692307693,
+      "Gemma 12B, with output": 0.38461538461538464,
+      "ModernBERT real": 0.8717948717948718,
+      "ModernBERT real+broken": 0.4615384615384615
+    },
+    "tag: filter_wrong": {
+      "n": 12,
+      "Qwen 14B, query only": 0.3333333333333333,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.5,
+      "Gemma 12B, with output": 0.5,
+      "ModernBERT real": 0.6666666666666666,
+      "ModernBERT real+broken": 0.6666666666666666
+    },
+    "tag: filter_missing": {
+      "n": 11,
+      "Qwen 14B, query only": 0.36363636363636365,
+      "Qwen 14B, with output": 0.45454545454545453,
+      "Gemma 12B, query only": 0.36363636363636365,
+      "Gemma 12B, with output": 0.36363636363636365,
+      "ModernBERT real": 0.5454545454545454,
+      "ModernBERT real+broken": 0.48484848484848486
+    },
+    "tag: join": {
+      "n": 10,
+      "Qwen 14B, query only": 0.4,
+      "Qwen 14B, with output": 0.7,
+      "Gemma 12B, query only": 0.9,
+      "Gemma 12B, with output": 0.9,
+      "ModernBERT real": 0.7666666666666666,
+      "ModernBERT real+broken": 0.6666666666666666
+    },
+    "tag: syntax_error": {
+      "n": 8,
+      "Qwen 14B, query only": 0.375,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.375,
+      "Gemma 12B, with output": 1.0,
+      "ModernBERT real": 1.0,
+      "ModernBERT real+broken": 1.0
+    },
+    "tag: aggregation": {
+      "n": 7,
+      "Qwen 14B, query only": 0.5714285714285714,
+      "Qwen 14B, with output": 0.14285714285714285,
+      "Gemma 12B, query only": 0.5714285714285714,
+      "Gemma 12B, with output": 0.14285714285714285,
+      "ModernBERT real": 0.047619047619047616,
+      "ModernBERT real+broken": 0.09523809523809523
+    },
+    "tag: ordering_limit": {
+      "n": 3,
+      "Qwen 14B, query only": 0.0,
+      "Qwen 14B, with output": 0.0,
+      "Gemma 12B, query only": 0.0,
+      "Gemma 12B, with output": 0.0,
+      "ModernBERT real": 0.2222222222222222,
+      "ModernBERT real+broken": 0.2222222222222222
+    },
+    "has rows, not defensible, tag: wrong_literal": {
+      "n": 16,
+      "Qwen 14B, query only": 0.375,
+      "Qwen 14B, with output": 0.75,
+      "Gemma 12B, query only": 0.5,
+      "Gemma 12B, with output": 0.375,
+      "ModernBERT real": 0.7916666666666666,
+      "ModernBERT real+broken": 0.7083333333333334
+    },
+    "has rows, not defensible, tag: wrong_source": {
+      "n": 13,
+      "Qwen 14B, query only": 0.5384615384615384,
+      "Qwen 14B, with output": 0.6153846153846154,
+      "Gemma 12B, query only": 0.8461538461538461,
+      "Gemma 12B, with output": 0.6153846153846154,
+      "ModernBERT real": 0.6923076923076924,
+      "ModernBERT real+broken": 0.4871794871794872
+    },
+    "has rows, not defensible, tag: calculation": {
+      "n": 12,
+      "Qwen 14B, query only": 0.6666666666666666,
+      "Qwen 14B, with output": 0.6666666666666666,
+      "Gemma 12B, query only": 0.75,
+      "Gemma 12B, with output": 0.3333333333333333,
+      "ModernBERT real": 0.8611111111111112,
+      "ModernBERT real+broken": 0.4166666666666667
+    },
+    "has rows, not defensible, tag: filter_wrong": {
+      "n": 8,
+      "Qwen 14B, query only": 0.5,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.5,
+      "Gemma 12B, with output": 0.375,
+      "ModernBERT real": 0.5,
+      "ModernBERT real+broken": 0.5
+    },
+    "has rows, not defensible, tag: filter_missing": {
+      "n": 8,
+      "Qwen 14B, query only": 0.375,
+      "Qwen 14B, with output": 0.625,
+      "Gemma 12B, query only": 0.5,
+      "Gemma 12B, with output": 0.375,
+      "ModernBERT real": 0.4166666666666667,
+      "ModernBERT real+broken": 0.3333333333333333
+    },
+    "has rows, not defensible, tag: aggregation": {
+      "n": 7,
+      "Qwen 14B, query only": 0.5714285714285714,
+      "Qwen 14B, with output": 0.14285714285714285,
+      "Gemma 12B, query only": 0.5714285714285714,
+      "Gemma 12B, with output": 0.14285714285714285,
+      "ModernBERT real": 0.047619047619047616,
+      "ModernBERT real+broken": 0.09523809523809523
+    },
+    "has rows, not defensible, tag: join": {
+      "n": 5,
+      "Qwen 14B, query only": 0.2,
+      "Qwen 14B, with output": 0.4,
+      "Gemma 12B, query only": 1.0,
+      "Gemma 12B, with output": 0.8,
+      "ModernBERT real": 0.5333333333333333,
+      "ModernBERT real+broken": 0.3333333333333333
+    },
+    "has rows, not defensible, tag: output_shape": {
+      "n": 1,
+      "Qwen 14B, query only": 1.0,
+      "Qwen 14B, with output": 1.0,
+      "Gemma 12B, query only": 0.0,
+      "Gemma 12B, with output": 1.0,
+      "ModernBERT real": 1.0,
+      "ModernBERT real+broken": 0.6666666666666666
+    },
+    "has rows, not defensible, tag: ordering_limit": {
+      "n": 1,
+      "Qwen 14B, query only": 0.0,
+      "Qwen 14B, with output": 0.0,
+      "Gemma 12B, query only": 0.0,
+      "Gemma 12B, with output": 0.0,
+      "ModernBERT real": 0.6666666666666666,
+      "ModernBERT real+broken": 0.6666666666666666
+    }
+  },
+  "clean_hard": {
+    "Qwen 14B, query only": {
+      "clean hard: auroc": {
+        "value": 0.809203044353075,
+        "interval": [
+          0.749318074003795,
+          0.8631134763210235
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.4788732394366197,
+        "interval": [
+          0.3384615384615385,
+          0.6323529411764706
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.2549019607843137,
+        "interval": [
+          0.11320754716981132,
+          0.43902439024390244
+        ]
+      }
+    },
+    "Qwen 14B, with output": {
+      "clean hard: auroc": {
+        "value": 0.8470533344997522,
+        "interval": [
+          0.790453672232895,
+          0.8967266578089141
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.6338028169014085,
+        "interval": [
+          0.4875,
+          0.7619047619047619
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.17647058823529413,
+        "interval": [
+          0.0625,
+          0.38095238095238093
+        ]
+      }
+    },
+    "Gemma 12B, query only": {
+      "clean hard: auroc": {
+        "value": 0.8226460210538594,
+        "interval": [
+          0.7542967804405712,
+          0.888095911060863
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.6338028169014085,
+        "interval": [
+          0.49333333333333335,
+          0.7777777777777778
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.27450980392156865,
+        "interval": [
+          0.12280701754385964,
+          0.4307692307692308
+        ]
+      }
+    },
+    "Gemma 12B, with output": {
+      "clean hard: auroc": {
+        "value": 0.7986761146589683,
+        "interval": [
+          0.7391338336460288,
+          0.857188351438378
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.4225352112676056,
+        "interval": [
+          0.288135593220339,
+          0.5571428571428572
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.23529411764705882,
+        "interval": [
+          0.10638297872340426,
+          0.42105263157894735
+        ]
+      }
+    },
+    "ModernBERT real": {
+      "clean hard: auroc": {
+        "value": 0.8453911877059458,
+        "interval": [
+          0.790006038647343,
+          0.8959913660191181
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.6197183098591549,
+        "interval": [
+          0.49523809523809526,
+          0.7285714285714285
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.45098039215686275,
+        "interval": [
+          0.2833333333333333,
+          0.6014492753623188
+        ]
+      }
+    },
+    "ModernBERT real+broken": {
+      "clean hard: auroc": {
+        "value": 0.8154774054957766,
+        "interval": [
+          0.7686008616880248,
+          0.8595412712108139
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.4647887323943662,
+        "interval": [
+          0.34684684684684686,
+          0.5737704918032787
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.42483660130718953,
+        "interval": [
+          0.2753623188405797,
+          0.5634920634920635
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "Qwen 14B (with output) -> ModernBERT real": {
+      "clean hard: auroc": {
+        "value": -0.001662146793806385,
+        "interval": [
+          -0.06924444444444455,
+          0.061948944526264094
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": -0.014084507042253613,
+        "interval": [
+          -0.16279069767441867,
+          0.14516129032258074
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.27450980392156865,
+        "interval": [
+          0.014492753623188415,
+          0.44444444444444453
+        ]
+      }
+    },
+    "Gemma 12B (with output) -> ModernBERT real": {
+      "clean hard: auroc": {
+        "value": 0.04671507304697753,
+        "interval": [
+          -0.010693635166209026,
+          0.09901409839298025
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.19718309859154926,
+        "interval": [
+          0.0365296803652968,
+          0.33783783783783794
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": 0.21568627450980393,
+        "interval": [
+          -0.02898550724637683,
+          0.39534883720930236
+        ]
+      }
+    },
+    "ModernBERT real -> ModernBERT real+broken": {
+      "clean hard: auroc": {
+        "value": -0.02991378221016916,
+        "interval": [
+          -0.06735762483130914,
+          0.0034879030274407308
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": -0.1549295774647887,
+        "interval": [
+          -0.26086956521739124,
+          -0.05555555555555558
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": -0.02614379084967322,
+        "interval": [
+          -0.14925373134328357,
+          0.1111111111111111
+        ]
+      }
+    },
+    "Qwen 14B: query only -> with output": {
+      "clean hard: auroc": {
+        "value": 0.03785029014667718,
+        "interval": [
+          -0.022024915685869728,
+          0.10321299455165744
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": 0.1549295774647888,
+        "interval": [
+          -0.03658536585365857,
+          0.32051282051282054
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": -0.07843137254901958,
+        "interval": [
+          -0.26,
+          0.13333333333333336
+        ]
+      }
+    },
+    "Gemma 12B: query only -> with output": {
+      "clean hard: auroc": {
+        "value": -0.02396990639489116,
+        "interval": [
+          -0.0936673625608907,
+          0.04576720593321293
+        ]
+      },
+      "clean hard: catch at 90% pass": {
+        "value": -0.21126760563380287,
+        "interval": [
+          -0.3870967741935484,
+          -0.05084745762711862
+        ]
+      },
+      "defensible: flagged at 90% pass": {
+        "value": -0.03921568627450983,
+        "interval": [
+          -0.18518518518518517,
+          0.15384615384615385
+        ]
+      }
+    }
+  },
+  "after_large_checker_passed": {
+    "Qwen 14B, with output": {
+      "passed": 577,
+      "wrong": 108,
+      "wrong_not_defensible": 64,
+      "ModernBERT real": {
+        "wrong caught": {
+          "value": 0.5833333333333334,
+          "interval": [
+            0.4666666666666666,
+            0.6904761904761904
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.671875,
+          "interval": [
+            0.546875,
+            0.7864583333333334
+          ]
+        },
+        "correct flagged": {
+          "value": 0.09452736318407962,
+          "interval": [
+            0.08665269042627533,
+            0.09970887918486171
+          ]
+        }
+      },
+      "ModernBERT real+broken": {
+        "wrong caught": {
+          "value": 0.49074074074074076,
+          "interval": [
+            0.37666666666666665,
+            0.5922865013774105
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.5572916666666666,
+          "interval": [
+            0.43030303030303035,
+            0.6790123456790124
+          ]
+        },
+        "correct flagged": {
+          "value": 0.09737029140014215,
+          "interval": [
+            0.09116809116809117,
+            0.10051736881005173
+          ]
+        }
+      },
+      "Gemma 12B, with output": {
+        "wrong caught": {
+          "value": 0.3148148148148148,
+          "interval": [
+            0.2169811320754717,
+            0.4491525423728814
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.40625,
+          "interval": [
+            0.273972602739726,
+            0.5692307692307692
+          ]
+        },
+        "correct flagged": {
+          "value": 0.0767590618336887,
+          "interval": [
+            0.05739514348785872,
+            0.09036144578313253
+          ]
+        }
+      },
+      "ModernBERT real minus Gemma 12B, with output": {
+        "wrong caught": {
+          "value": 0.26851851851851855,
+          "interval": [
+            0.10333333333333333,
+            0.3804713804713805
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.265625,
+          "interval": [
+            0.10062893081761004,
+            0.4029850746268656
+          ]
+        },
+        "correct flagged": {
+          "value": 0.01776830135039091,
+          "interval": [
+            0.0054421768707483,
+            0.034356725146198835
+          ]
+        }
+      }
+    },
+    "Gemma 12B, with output": {
+      "passed": 589,
+      "wrong": 119,
+      "wrong_not_defensible": 74,
+      "ModernBERT real": {
+        "wrong caught": {
+          "value": 0.57703081232493,
+          "interval": [
+            0.4677002583979328,
+            0.673015873015873
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.6801801801801801,
+          "interval": [
+            0.5666666666666668,
+            0.7864583333333334
+          ]
+        },
+        "correct flagged": {
+          "value": 0.09361702127659573,
+          "interval": [
+            0.08217054263565891,
+            0.09993011879804332
+          ]
+        }
+      },
+      "ModernBERT real+broken": {
+        "wrong caught": {
+          "value": 0.515406162464986,
+          "interval": [
+            0.4018691588785046,
+            0.6097560975609756
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.5945945945945946,
+          "interval": [
+            0.4705882352941177,
+            0.7009803921568628
+          ]
+        },
+        "correct flagged": {
+          "value": 0.0978723404255319,
+          "interval": [
+            0.08941344778254649,
+            0.10111576011157601
+          ]
+        }
+      },
+      "Qwen 14B, with output": {
+        "wrong caught": {
+          "value": 0.453781512605042,
+          "interval": [
+            0.3445378151260504,
+            0.5891472868217055
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.6756756756756757,
+          "interval": [
+            0.5294117647058824,
+            0.7972972972972973
+          ]
+        },
+        "correct flagged": {
+          "value": 0.08297872340425531,
+          "interval": [
+            0.061946902654867256,
+            0.09375
+          ]
+        }
+      },
+      "ModernBERT real minus Qwen 14B, with output": {
+        "wrong caught": {
+          "value": 0.12324929971988802,
+          "interval": [
+            -0.02450980392156865,
+            0.23939393939393944
+          ]
+        },
+        "wrong caught, not defensible": {
+          "value": 0.0045045045045044585,
+          "interval": [
+            -0.1322751322751322,
+            0.14583333333333337
+          ]
+        },
+        "correct flagged": {
+          "value": 0.010638297872340413,
+          "interval": [
+            0.002123142250530785,
+            0.02658045977011493
+          ]
+        }
+      }
+    }
+  }
+}
