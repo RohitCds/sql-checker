@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "SQL checker: can a small fine-tuned model catch the wrong SQL that larger models pass?"
+authors:
+  - given-names: Rohit
+    family-names: Shroff
+repository-code: "https://github.com/RohitCds/sql-checker"
+license: MIT
+type: software
+version: 0.1.0
+keywords:
+  - text-to-SQL
+  - BIRD
+  - ModernBERT
+  - SQL verification

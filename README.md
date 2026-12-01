@@ -99,4 +99,6 @@ The saved outputs let step 5 run without any model or GPU.
   Gemma 3 (Google) are used under their own licences.
 - Closest prior work: Richardson, *What Predicts Correctness in Text-to-SQL?*,
   arXiv 2607.06799 (2026).
-- The licence for the code is not chosen yet.
+- The code is MIT-licensed (see [LICENSE](LICENSE)). If you use it, please
+  cite it: GitHub's "Cite this repository" button reads
+  [CITATION.cff](CITATION.cff).
