@@ -34,8 +34,8 @@ databases that none of them trained on. The full write-up is
   those. On the rest, it ties Qwen.
 
 Brackets are 95% intervals from redrawing test questions. The mistake tags
-behind the last point are a first pass by Claude, and the owner's check of
-a sample is pending.
+behind the last point are Claude's and have not been checked by a second
+person.
 
 **Terms used above**
 

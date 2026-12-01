@@ -284,9 +284,10 @@ with BIRD's strict scoring.
   stayed on free models. A stronger checker might close or reverse the gap.
 - **The labels are BIRD's execution match.** They count differently shaped
   right answers as wrong, and §6.6 shows that matters. The mistake tags and
-  the "defensible" judgements are one reader's first pass (Claude's). The
-  owner's check of a 30-case sample is pending. Until it is done, §6.5–6.6
-  should be read as provisional.
+  the "defensible" judgements are one reader's judgement (Claude's) and
+  have not been checked by a second person, so §6.5–6.6 should be read as
+  provisional. A random 30-case sample for checking them is in
+  `outputs/bird_dev/mistakes/review_sample.md`.
 - **The training recipe was barely tuned.** One learning rate, one input
   length, and 5 epochs at most. The best epoch was often the last one.
 - **The broken-query result depends on the generator.** Only three kinds of

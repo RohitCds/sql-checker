@@ -7,7 +7,8 @@ reference output) and scored by `scripts/score_mistakes.py`.
 
 **Who tagged them.** Claude tagged all 219 in a first pass (`tagger:
 "claude (first pass)"`), comparing each query with the reference and both
-outputs. The project owner then checks a sample (review_sample.md). Read the
+outputs. No second person has checked them yet; review_sample.md holds a
+random 30-case sample for anyone who wants to. Read the
 tags as one careful reader's judgement, not ground truth.
 
 ## Fields (tags.jsonl, one line per query)
