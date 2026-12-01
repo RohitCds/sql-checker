@@ -315,3 +315,4 @@ with BIRD's strict scoring.
   under the same licence.
 - ModernBERT-base (Answer.AI and LightOn), Qwen2.5-Coder (Alibaba) and
   Gemma 3 (Google) are used under their own licences.
+- The project's code is MIT-licensed (LICENSE in the repository).

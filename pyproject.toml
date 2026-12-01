@@ -1,6 +1,7 @@
 [project]
 name = "sql-checker"
 version = "0.1.0"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
     "sqlglot>=30.33.0",
