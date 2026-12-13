@@ -35,3 +35,6 @@ results*.zip
 kaggle/training_bundle.zip
 # Saved model weights from training runs (large)
 outputs/**/model/
+
+# Planning notes: kept locally, not published
+docs/HANDOFF.md
